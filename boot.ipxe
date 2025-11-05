@@ -1,0 +1,127 @@
+#!ipxe
+
+set http-server http://${net0/dhcp-server}/ipxe
+set client-host ${net0/hostname} || no-hostname.dhcp
+set client-mac ${net0/mac}
+set client-ip ${net0/ip}
+set client-nm ${net0/netmask}
+set client-gw ${net0/gateway}
+set client-dhcp ${net0/dhcp}
+
+
+# main menu
+menu iPXE Boot Menu
+item --gap --                   hw: ${client-mac}, ${client-ip}/${client-nm} gw ${client-gw}
+item --gap --                   platform: ${platform}, hostname: ${client-host}
+item --gap --                   boot will start in 5 seconds
+item --gap --                   
+item --key c custom             [c] - custom boot config
+item --gap --                   
+item install-alpine             [ ] - install alpine 3.22
+item install-debian             [ ] - install debian 13.1
+item install-ubuntu-2404        [ ] - install ubuntu 24.04.03 LTS
+item install-ubuntu-2504        [ ] - install ubuntu 25.04 LATEST
+item --gap --                   -- tools
+item --key m memtest            [m] - memtest86+ 7.20
+item --key n ntpasswd           [n] - ntpasswd v140201
+item --key h system-rescue      [h] - alpine 3.22 rescue system
+item --gap --                   -- misc
+item --key s shell              [s] - ipxe shell
+item --key r reboot             [r] - reboot pc
+item --key e exit               [e] - exit and boot primary device
+choose --default custom --timeout 5000 target && goto ${target}
+
+
+:custom
+chain ${http-server}/config/${client-ip}.ipxe
+
+
+:install-alpine
+set dir images/alpine322
+set repo-url https://dl-cdn.alpinelinux.org/alpine/v3.22/main
+kernel ${http-server}/${dir}/vmlinuz-lts ip=dhcp alpine_repo=${repo-url} modloop=${http-server}/${dir}/modloop-lts initrd=initramfs-lts
+initrd ${http-server}/${dir}/initramfs-lts
+boot || goto failed
+
+
+:install-debian
+set dir images/debian-13
+kernel ${http-server}/${dir}/debian-installer/amd64/linux
+initrd ${http-server}/${dir}/debian-installer/amd64/initrd.gz
+imgargs linux initrd=initrd.gz ip=dhcp
+echo booting debian 13.1
+sleep 2
+boot || goto failed
+
+
+:install-ubuntu-2404
+kernel ${http-server}/images/ubuntu2404/linux root=/dev/ram0 ramdisk_size=1500000 ip=dhcp iso-url=https://releases.ubuntu.com/24.04.3/ubuntu-24.04.3-live-server-amd64.iso ---
+initrd ${http-server}/images/ubuntu2404/initrd
+echo booting ubuntu 24.04
+sleep 2
+boot || goto failed
+
+
+:install-ubuntu-2504
+kernel ${http-server}/images/ubuntu2504/linux root=/dev/ram0 ramdisk_size=1500000 ip=dhcp iso-url=https://releases.ubuntu.com/25.04/ubuntu-25.04-live-server-amd64.iso ---
+initrd ${http-server}/images/ubuntu2504/initrd
+echo booting ubuntu 25.04
+sleep 2
+boot || goto failed
+
+
+:memtest
+kernel ${http-server}/images/memtest86/memtest64.bin
+iseq ${platform} pcbios && goto memtest-bios || goto memtest-uefi
+
+:memtest-bios
+kernel ${http-server}/images/memtest86/memtest64.bin
+boot || goto failed
+
+:memtest-uefi
+kernel ${http-server}/images/memtest86/memtest64.efi
+boot || goto failed
+
+
+:system-rescue
+echo Booting Alpine Linux 3.22 rescue
+set space:hex 20
+set space ${space:string}
+set arch x86_64
+set version v3.22
+set mirror https://dl-cdn.alpinelinux.org/alpine
+set repo-url ${mirror}/${version}/main,${mirror}/${version}/community
+set packages bash,curl,file,lsblk,mount,parted,ripgrep,vim,wget,htop,testdisk,ethtool
+set ssh_key ssh-rsa${space}[[your-ssh-key]]
+set base-url ${mirror}/${version}/releases/${arch}/netboot
+
+imgfree
+kernel ${http-server}/images/alpine322/vmlinuz-lts \
+    initrd=initrd.magic \
+    ip=dhcp \
+    alpine_repo=${repo-url} \
+    modules=loop,squashfs \
+    modloop=${base-url}/modloop-lts \
+    pkgs=${packages} \
+    ssh_key="${ssh_key}"
+initrd ${http-server}/images/alpine322/initramfs-lts
+boot || goto failed
+
+
+:ntpasswd
+kernel ${http-server}/images/ntpasswd/vmlinuz rw vga=1 initrd=initrd.cgz,scsi.cgz loglevel=1
+boot || goto failed
+
+
+:failed
+echo boot failed, dropping to menu
+sleep 3
+autoboot
+
+
+:reboot
+reboot
+
+
+:shell
+shell

@@ -1,0 +1,40 @@
+.idea
+config/*.ipxe
+!images/*/download.wget
+
+# tftp
+tftp/ipxe.efi
+tftp/undionly.kpxe
+
+# alpine
+images/alpine322/vmlinuz-lts
+images/alpine322/initramfs-lts
+images/alpine322/modloop-lts
+images/alpine322/apkovl.tar.gz
+
+# debian
+images/debian13/linux
+images/debian13/initrd.gz
+
+# memtest86
+images/memtest86/memtest64.bin
+images/memtest86/memtest64.efi
+
+# ntpasswd
+images/ntpasswd/vmlinuz
+images/ntpasswd/initrd.cgz
+images/ntpasswd/scsi.cgz
+
+# ubuntu-2404-nfs
+!images/ubuntu2404-nfs/vmlinuz-6.14.0-33-nfs
+!images/ubuntu2404-nfs/initrd.img-6.14.0-33-nfs
+
+# ubuntu-2404
+images/ubuntu2404/linux
+images/ubuntu2404/initrd
+images/ubuntu2404/*.iso
+
+# ubuntu-2510
+images/ubuntu2510/linux
+images/ubuntu2510/initrd
+images/ubuntu2510/*.iso
