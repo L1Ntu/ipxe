@@ -11,7 +11,7 @@ set client-dhcp ${net0/dhcp}
 
 # main menu
 menu iPXE Boot Menu
-item --gap --                   hw: ${client-mac}, ${client-ip}/${client-nm} gw ${client-gw}
+item --gap --                   hw: ${client-mac}, ip: ${client-ip} gw: ${client-gw}
 item --gap --                   platform: ${platform}, hostname: ${client-host}
 item --gap --                   boot will start in 5 seconds
 item --gap --                   
@@ -33,7 +33,7 @@ choose --default custom --timeout 5000 target && goto ${target}
 
 
 :custom
-chain ${http-server}/config/${client-ip}.ipxe
+chain ${http-server}/config/${client-host}.ipxe || chain ${http-server}/config/${client-ip}.ipxe
 
 
 :install-alpine
@@ -91,7 +91,7 @@ set arch x86_64
 set version v3.22
 set mirror https://dl-cdn.alpinelinux.org/alpine
 set repo-url ${mirror}/${version}/main,${mirror}/${version}/community
-set packages bash,curl,file,lsblk,mount,parted,ripgrep,vim,wget,htop,testdisk,ethtool
+set packages bash,curl,file,lsblk,mount,parted,ripgrep,vim,wget,htop,testdisk,ethtool,mc
 set ssh_key ssh-rsa${space}[[your-ssh-key]]
 set base-url ${mirror}/${version}/releases/${arch}/netboot
 

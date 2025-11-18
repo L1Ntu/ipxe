@@ -6,7 +6,7 @@
 echo booting diskless section
 sleep 1
 
-kernel ${http-server}/images/ubuntu2404-nfs/vmlinuz-6.14.0-33-generic \
+kernel ${http-server}/images/ubuntu2404-nfs/vmlinuz-6.14.0-33-nfs \
     ip=dhcp \
     root=/dev/nfs \
     nfsroot=192.168.100.1:/var/lib/vz/nfs/ubuntu,rw \
@@ -14,7 +14,7 @@ kernel ${http-server}/images/ubuntu2404-nfs/vmlinuz-6.14.0-33-generic \
     net.ifnames=0 \
     apparmor=0 \
     rw
-initrd ${http-server}/images/ubuntu2404-nfs/initrd.img-6.14.0-33-generic-nfs
+initrd ${http-server}/images/ubuntu2404-nfs/initrd.img-6.14.0-33-nfs
 
 echo kernel and initramfs downloaded
 echo booting into ubuntu with nfs root
