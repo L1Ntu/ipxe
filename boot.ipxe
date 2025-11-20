@@ -1,30 +1,42 @@
 #!ipxe
 
+# set console dimensions and background
+console --x 800 --y 600
+colour --rgb 0x101010 4
+
+# defines
 set http-server http://${net0/dhcp-server}/ipxe
-set client-host ${net0/hostname} || no-hostname.dhcp
 set client-mac ${net0/mac}
 set client-ip ${net0/ip}
 set client-nm ${net0/netmask}
 set client-gw ${net0/gateway}
 set client-dhcp ${net0/dhcp}
 
+isset ${net0/hostname} && set client-host ${net0/hostname} || set client-host no-hostname
+isset ${net0/domain} && set client-domain ${net0/domain} || set client-domain no-domain
+cpuid --ext 29 && set client-arch amd64 || set client-arch i386
 
 # main menu
 menu iPXE Boot Menu
-item --gap --                   hw: ${client-mac}, ip: ${client-ip} gw: ${client-gw}
-item --gap --                   platform: ${platform}, hostname: ${client-host}
-item --gap --                   boot will start in 5 seconds
 item --gap --                   
+item --gap --                   >  hw: ${client-mac} ip: ${client-ip} gw: ${client-gw}
+item --gap --                   >  platform: ${platform} / ${client-arch} hostname: ${client-host}.${client-domain}
+item --gap --                   >  boot will start automatically in 5 seconds
+item --gap --                   
+item --gap --                   -- default
 item --key c custom             [c] - custom boot config
 item --gap --                   
+item --gap --                   -- install
 item install-alpine             [ ] - install alpine 3.22
 item install-debian             [ ] - install debian 13.1
 item install-ubuntu-2404        [ ] - install ubuntu 24.04.03 LTS
 item install-ubuntu-2504        [ ] - install ubuntu 25.04 LATEST
+item --gap --                   
 item --gap --                   -- tools
 item --key m memtest            [m] - memtest86+ 7.20
 item --key n ntpasswd           [n] - ntpasswd v140201
 item --key h system-rescue      [h] - alpine 3.22 rescue system
+item --gap --                   
 item --gap --                   -- misc
 item --key s shell              [s] - ipxe shell
 item --key r reboot             [r] - reboot pc
@@ -33,7 +45,8 @@ choose --default custom --timeout 5000 target && goto ${target}
 
 
 :custom
-chain ${http-server}/config/${client-host}.ipxe || chain ${http-server}/config/${client-ip}.ipxe
+# load first by hostname.ipxe, then by ip.ipxe, then default.ipxe
+chain ${http-server}/config/${client-host}.ipxe || chain ${http-server}/config/${client-ip}.ipxe || chain ${http-server}/config/default.ipxe
 
 
 :install-alpine
@@ -103,7 +116,8 @@ kernel ${http-server}/images/alpine322/vmlinuz-lts \
     modules=loop,squashfs \
     modloop=${base-url}/modloop-lts \
     pkgs=${packages} \
-    ssh_key="${ssh_key}"
+    ssh_key="${ssh_key}" \
+    vga=792
 initrd ${http-server}/images/alpine322/initramfs-lts
 boot || goto failed
 

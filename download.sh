@@ -3,11 +3,6 @@
 echo 'ipxe downloader' && sleep 1
 echo 'start downloading for every menu entrypoint:' && sleep 1
 
-### ipxe files
-echo '- downloading ipxe files'
-wget -N -P tftp --quiet --show-progress --input-file=tftp/download.wget
-echo ''
-
 ### alpine
 echo '- downloading alpine files'
 wget -N -P images/alpine322 --quiet --show-progress --input-file=images/alpine322/download.wget
@@ -36,6 +31,6 @@ rm images/ntpasswd/usb140201.zip
 echo ''
 
 ### ubuntu
-#echo '- downloading ubuntu files'
-#wget -P images/ubuntu2404 --quiet --show-progress --input-file=images/ubuntu2404/download.wget
-#wget -P images/ubuntu2510 --quiet --show-progress --input-file=images/ubuntu2504/download.wget
+echo '- downloading ubuntu files'
+wget -P images/ubuntu2404 --quiet --show-progress --input-file=images/ubuntu2404/download.wget
+wget -P images/ubuntu2510 --quiet --show-progress --input-file=images/ubuntu2504/download.wget

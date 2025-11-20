@@ -3,8 +3,9 @@ config/*.ipxe
 !images/*/download.wget
 
 # tftp
-tftp/ipxe.efi
-tftp/undionly.kpxe
+#tftp/ipxe.efi
+#tftp/ipxe.pxe
+#tftp/undionly.kpxe
 
 # alpine
 images/alpine322/vmlinuz-lts
