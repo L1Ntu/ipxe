@@ -8,7 +8,7 @@ This project allows you:
    *  ubuntu 24.04 / 25.10
    *  alpine linux 3.22
  * rescue:
-   * memtest 7.2
+   * memtest 8.0
    * live resque system
  * nfs-root ubuntu boot
  * custom client boot
@@ -34,7 +34,7 @@ This project allows you:
 ├── images
 │   ├── alpine322            # alpine 3.22 files
 │   ├── debian13             # debian 13.1 files
-│   ├── memtest86            # memtest 7.2 files
+│   ├── memtest86            # memtest 8.0 files
 │   ├── ntpasswd             # ntpasswd 
 │   ├── ubuntu2404           # ubuntu 24.04 lts
 │   ├── ubuntu2404-nfs       # ubuntu 24.04 loading with nfs root

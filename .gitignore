@@ -2,11 +2,6 @@
 config/*.ipxe
 !images/*/download.wget
 
-# tftp
-#tftp/ipxe.efi
-#tftp/ipxe.pxe
-#tftp/undionly.kpxe
-
 # alpine
 images/alpine322/vmlinuz-lts
 images/alpine322/initramfs-lts
@@ -20,6 +15,7 @@ images/debian13/initrd.gz
 # memtest86
 images/memtest86/memtest64.bin
 images/memtest86/memtest64.efi
+images/memtest86/mt86p_800_x86_64
 
 # ntpasswd
 images/ntpasswd/vmlinuz

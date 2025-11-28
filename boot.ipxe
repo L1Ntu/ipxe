@@ -33,7 +33,7 @@ item install-ubuntu-2404        [ ] - install ubuntu 24.04.03 LTS
 item install-ubuntu-2504        [ ] - install ubuntu 25.04 LATEST
 item --gap --                   
 item --gap --                   -- tools
-item --key m memtest            [m] - memtest86+ 7.20
+item --key m memtest            [m] - memtest86+ 8.00
 item --key n ntpasswd           [n] - ntpasswd v140201
 item --key h system-rescue      [h] - alpine 3.22 rescue system
 item --gap --                   
@@ -84,15 +84,7 @@ boot || goto failed
 
 
 :memtest
-kernel ${http-server}/images/memtest86/memtest64.bin
-iseq ${platform} pcbios && goto memtest-bios || goto memtest-uefi
-
-:memtest-bios
-kernel ${http-server}/images/memtest86/memtest64.bin
-boot || goto failed
-
-:memtest-uefi
-kernel ${http-server}/images/memtest86/memtest64.efi
+kernel ${http-server}/images/memtest86/mt86p_800_x86_64 dark
 boot || goto failed
 
 

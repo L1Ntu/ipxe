@@ -16,9 +16,9 @@ echo ''
 ### memtest86+
 echo '- downloading memtest86+ files'
 wget -N -P images/memtest86 --quiet --show-progress --input-file=images/memtest86/download.wget
-unzip -q -o -d images/memtest86 images/memtest86/mt86plus_7.20.binaries.zip memtest64.bin
-unzip -q -o -d images/memtest86 images/memtest86/mt86plus_7.20.binaries.zip memtest64.efi
-rm images/memtest86/mt86plus_7.20.binaries.zip
+unzip -q -o -d images/memtest86 images/memtest86/mt86plus_8.00.binaries.zip mt86p_800_x86_64
+rm images/memtest86/memtest64.*
+rm images/memtest86/mt86plus_8.00.binaries.zip
 echo ''
 
 ### ntpasswd
