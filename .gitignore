@@ -1,6 +1,7 @@
 .idea
 config/*.ipxe
 !images/*/download.wget
+!images/*/.gitkeep
 
 # alpine
 images/alpine322/vmlinuz-lts
