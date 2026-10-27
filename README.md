@@ -39,6 +39,7 @@ This project allows you:
 │   ├── ubuntu2404           # ubuntu 24.04 lts
 │   ├── ubuntu2404-nfs       # ubuntu 24.04 loading with nfs root
 │   └── ubuntu2510           # ubuntu 25.10 latest
+├── other                    # other files, example: nic card driver
 ├── README.md
 └── tftp                     # tftp root, contains ipxe binaries
 ```
